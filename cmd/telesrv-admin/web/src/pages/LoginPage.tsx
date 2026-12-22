@@ -7,8 +7,10 @@ import { LoginHeroFoliage } from "../components/LoginHeroFoliage";
 import { LoginMonkey } from "../components/LoginMonkey";
 import { Alert } from "../components/ui";
 import type { AdminSession, PublicBranding } from "../types";
+import { LanguagePicker, useLanguage } from "../i18n";
 
 export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => void }) {
+  const { t } = useLanguage();
   const [username, setUsername] = useState("");
   const [secret, setSecret] = useState("");
   // Which field is showing. The password field mounts only on step 1, so
@@ -43,7 +45,7 @@ export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => voi
     }
   }, [step]);
 
-  const serverName = branding?.name?.trim() || "OwpenGram";
+  const serverName = branding?.name?.trim() || "MAXGRAM";
   const iconSrc = branding?.has_icon && !iconFailed ? api.publicIconURL() : "/logo.png";
 
   function goToPassword() {
@@ -96,6 +98,7 @@ export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => voi
     <main className="login-page">
       <AppBackground />
       <section className="login-panel login-signin">
+        <div className="login-language"><LanguagePicker /></div>
         <div className="login-hero">
           <LoginHeroFoliage />
           <LoginMonkey covered={step === 1} textLength={step === 0 ? username.length : 0} />
@@ -106,7 +109,7 @@ export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => voi
           </span>
           <span className="login-identity-text">
             <strong>{serverName}</strong>
-            <small>{"Admin Console"}</small>
+            <small>{t("adminConsole")}</small>
           </span>
         </div>
         {error && <Alert>{error}</Alert>}
@@ -115,7 +118,7 @@ export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => voi
             <div className="login-wizard-track" style={{ transform: `translateX(-${step * 100}%)` }}>
               <div className="login-wizard-step" aria-hidden={step !== 0}>
                 <label>
-                  <span>{"Username"}</span>
+                  <span>{t("username")}</span>
                   <input
                     ref={usernameRef}
                     type="text"
@@ -131,7 +134,7 @@ export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => voi
               </div>
               <div className="login-wizard-step" aria-hidden={step !== 1}>
                 <label>
-                  <span>{"Password"}</span>
+                  <span>{t("password")}</span>
                   <input
                     ref={passwordRef}
                     type="password"
@@ -147,17 +150,17 @@ export function LoginPage({ onLogin }: { onLogin: (session: AdminSession) => voi
           </div>
           {step === 0 ? (
             <button className="btn primary full" type="submit" disabled={!username.trim()}>
-              {"Next"}
+              {t("next")}
             </button>
           ) : (
             <div className="login-wizard-actions">
               <button className="btn icon-text" type="button" onClick={goToUsername}>
                 <ArrowLeft size={15} />
-                {"Back"}
+                {t("back")}
               </button>
               <button className="btn primary" type="submit" disabled={busy}>
                 {busy ? <Loader2 className="spin" size={15} /> : null}
-                {busy ? "Logging in" : "Log in"}
+                {busy ? t("loggingIn") : t("logIn")}
               </button>
             </div>
           )}

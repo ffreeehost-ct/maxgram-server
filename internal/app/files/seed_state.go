@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	seedEffectsStateKey        = "files.effects"
+	seedEffectsStateKey = "files.effects"
 	// v3 picks up the rendered "m" thumbs added next to .tgs files whose export
 	// listed no raster thumb (see seedRasterFallbackThumb).
 	seedEffectsStateVersion    = "effects-v3-raster-thumbs"
@@ -29,10 +29,10 @@ const (
 	// v1: their "m" thumbs are the animations' own first frames (rendered next
 	// to the files) instead of the static_icon, whose emoji fills the whole
 	// canvas and so came out larger than the animation it replaces.
-	seedReactionsStateKey          = "files.reactions"
-	seedReactionsStateVersion      = "reactions-v1-frame-thumbs"
-	seedAppearanceStateKey         = "files.appearance"
-	seedAppearanceStateVersion     = "appearance-v1"
+	seedReactionsStateKey      = "files.reactions"
+	seedReactionsStateVersion  = "reactions-v1-frame-thumbs"
+	seedAppearanceStateKey     = "files.appearance"
+	seedAppearanceStateVersion = "appearance-v1"
 )
 
 func (s *Service) seedStateMatches(ctx context.Context, key, want string) (bool, error) {

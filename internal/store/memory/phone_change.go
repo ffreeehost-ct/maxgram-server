@@ -2,6 +2,7 @@ package memory
 
 import (
 	"context"
+	"strings"
 
 	"telesrv/internal/domain"
 	"telesrv/internal/store"
@@ -37,6 +38,16 @@ func (s *PhoneChangeStore) ChangePhone(_ context.Context, req domain.PhoneChange
 			s.users.mu.Unlock()
 			return domain.PhoneChangeResult{}, domain.ErrPhoneNumberOccupied
 		}
+	}
+	signupEmail := strings.ToLower(strings.TrimSpace(req.SignupEmail))
+	if signupEmail != "" {
+		for id, existing := range s.users.byID {
+			if id != req.UserID && strings.EqualFold(existing.SignupEmail, signupEmail) {
+				s.users.mu.Unlock()
+				return domain.PhoneChangeResult{}, domain.ErrPhoneNumberOccupied
+			}
+		}
+		u.SignupEmail = signupEmail
 	}
 	u.Phone = req.Phone
 	s.users.byID[req.UserID] = u

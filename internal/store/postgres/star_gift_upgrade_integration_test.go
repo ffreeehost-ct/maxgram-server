@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"telesrv/internal/app/giftpack"
+	"telesrv/internal/app/giftpack/giftpacktest"
 	stargiftsapp "telesrv/internal/app/stargifts"
 	"telesrv/internal/domain"
-	"telesrv/internal/app/giftpack/giftpacktest"
 )
 
 type upgradeTestBlobs struct {

@@ -292,7 +292,6 @@ func (s *ChannelStore) publishSuggestedPostTx(ctx context.Context, tx pgx.Tx, pa
 	return domain.SendChannelMessageResult{Channel: parent, Message: msg, Event: event, Recipients: recipients}, nil
 }
 
-
 func monoforumManagerRecipientsTx(ctx context.Context, tx pgx.Tx, parentID, subscriberID int64) ([]int64, error) {
 	rows, err := tx.Query(ctx, `SELECT user_id FROM channel_members WHERE channel_id=$1 AND status='active' AND (role='creator' OR (role='admin' AND COALESCE((admin_rights->>'ManageDirectMessages')::boolean,false))) ORDER BY user_id`, parentID)
 	if err != nil {
@@ -659,5 +658,3 @@ FOR SHARE`, channelID, messageID))
 func (r persistedSuggestedPostApproval) savedPeer() domain.Peer {
 	return domain.Peer{Type: domain.PeerTypeUser, ID: r.payerID}
 }
-
-

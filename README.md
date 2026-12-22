@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="media/readme/owpengram_splash.png" alt="OwpenGram" width="440">
+  <img src="media/readme/owpengram_splash.png" alt="MAXGRAM" width="440">
 </p>
 
-# 🚀 OwpenGram Server
+# 🚀 MAXGRAM Server
 
 **Your own private messaging server — self-hosted, protocol-compatible, fully yours.**
 
-The protocol stack is built on the published
+MAXGRAM Server is based on the OwpenGram Server codebase. The protocol stack is built on the published
 [`github.com/owpengram/owpengram-td`](https://github.com/owpengram/owpengram-td) module
 (`v1.8.0`), using a canonical Layer 233 schema with sparse `tlprofile`
 exact Layer 225-233 compatibility profiles.
@@ -16,7 +16,7 @@ If you are looking for a **Telegram server**, **MTProto server**,
 Telegram-like chat server**, this repository is the server-side implementation
 to study, run, and improve.
 
-OwpenGram Server is an open-source, Telegram-compatible MTProto backend written
+MAXGRAM Server is an open-source, Telegram-compatible MTProto backend written
 in Go. Run it on your own network for a private, closed setup, or on a VPS to
 be reachable anywhere in the world. Your data, your keys, your rules — no
 cloud, no lock-in, no censorship.
@@ -26,15 +26,15 @@ cloud, no lock-in, no censorship.
 > forward. The running server reports its version, the layers it accepts, and
 > its build in the admin panel sidebar.
 
-`OwpenGram Server` is independent and unofficial. It is not affiliated with, endorsed by,
+`MAXGRAM Server` is an independent project. It is not affiliated with, endorsed by,
 or sponsored by Telegram or the official Telegram team.
 
 ---
 
-## ✨ Why OwpenGram?
+## ✨ Why MAXGRAM?
 
 - 🔒 **Private & self-hosted** — messages live on infrastructure you control.
-- 🧩 **Telegram-compatible** — works with the OwpenGram Android and Desktop clients.
+- 🧩 **Telegram-compatible** — targets MAXGRAM Android and Desktop clients based on OwpenGram clients.
 - 🌍 **Reachable anywhere** — host it globally, or keep it on your own network.
 - 🛡️ **Censorship-resistant** — no central authority can shut you down.
 - ⚙️ **Single binary** — one Go program prepares keys, runs migrations, serves
@@ -101,20 +101,27 @@ server code, not hidden product-only features.
 
 ## 🚀 Want to see it first?
 
-You do not have to run a server to try OwpenGram. We keep a **public server
-live**, and it ships inside both clients as a ready-made entry — install a
-client, pick **OwpenGram** on the server-selection screen, sign in. Nothing to
-configure.
+The upstream OwpenGram project maintains its own public server and client
+distribution. MAXGRAM deployments are configured independently; this
+repository does not claim that a MAXGRAM public server is running.
 
-Come back here when you want that server to be yours.
+## 📚 Operations and compatibility
+
+- [Deployment guide](DEPLOYMENT.md)
+- [Admin panel guide](ADMIN_GUIDE.md)
+- [Configuration guide](CONFIGURATION.md) and [full env reference](docs/configuration.en.md)
+- [Localization status and contribution guide](LOCALIZATION.md)
+- [Security guidance](SECURITY.md)
+- [MTProto/API compatibility map](docs/COMPATIBILITY.md)
+- [OTP delivery provider contract](docs/otp-delivery.md)
 
 ## ⚡ Quick Start
 
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/owpengram/owpengram-server.git
-cd owpengram-server
+git clone https://github.com/ffreeehost-ct/maxgram-server.git
+cd maxgram-server
 ```
 
 **2. Run the launcher**
@@ -433,12 +440,11 @@ the public routes to it with HTTPS.
 
 ## 📱 Connect a client
 
-Use the OwpenGram clients, which have a built-in **Add Server** option on the
-server-selection screen at login — no source patching or custom build needed.
-They also ship with our public server already in that list, so a client is
-useful the moment it is installed, with or without a server of your own.
-Both are forks of the official apps, kept on the same TL layer as the server and
-rebased on the upstream release that introduced it:
+Use an OwpenGram-derived MAXGRAM client with a built-in **Add Server** option
+on the server-selection screen at login. Client builds must be independently
+verified against the target server; this repository does not include or modify
+the Android client. The upstream client projects and their reported layer
+baselines are:
 
 | Client | Upstream base | Upstream commit | TL layer |
 |---|---|---|---|
@@ -563,11 +569,11 @@ of new `NOT_IMPLEMENTED`, `Unhandled RPC`, `bad_msg`, panic, or internal errors.
 - 📢 Channel: [@owpengram](https://t.me/owpengram)
 - 💬 Chat: [Join the discussion](https://t.me/+sVB6Ymv70jEwNTAy)
 
-OwpenGram Server is an independent project with its own codebase and its own
-MTProto library, [owpengram-td](https://github.com/owpengram/owpengram-td)
-(built on [gotd/td](https://github.com/gotd/td)). It originally started from the
-open-source [gramsrv](https://github.com/iamxvbaba/gramsrv) project, which we
-thank for the foundation.
+MAXGRAM Server uses the upstream MTProto library,
+[owpengram-td](https://github.com/owpengram/owpengram-td) (built on
+[gotd/td](https://github.com/gotd/td)). Technical module names, migration
+history, and protocol endpoints retain their upstream identifiers for
+compatibility.
 
 ## 📄 License
 
@@ -575,4 +581,4 @@ thank for the foundation.
 
 ---
 
-⭐ If OwpenGram is useful to you, a star on GitHub helps the project grow.
+⭐ If MAXGRAM Server is useful to you, a star on GitHub helps the project grow.

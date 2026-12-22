@@ -34,8 +34,8 @@ func TestLoadDefaultsAdvertiseIPToLoopback(t *testing.T) {
 	if cfg.PublicWebBaseURL != "https://weba.owpengram.org" {
 		t.Fatalf("PublicWebBaseURL = %q, want https://weba.owpengram.org", cfg.PublicWebBaseURL)
 	}
-	if cfg.PublicAppName != "OwpenGram" {
-		t.Fatalf("PublicAppName = %q, want OwpenGram", cfg.PublicAppName)
+	if cfg.PublicAppName != "MAXGRAM" {
+		t.Fatalf("PublicAppName = %q, want MAXGRAM", cfg.PublicAppName)
 	}
 	if cfg.CallRegistryMaxEntries != 10_000 {
 		t.Fatalf("CallRegistryMaxEntries = %d, want 10000", cfg.CallRegistryMaxEntries)

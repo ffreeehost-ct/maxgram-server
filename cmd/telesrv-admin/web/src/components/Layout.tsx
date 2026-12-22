@@ -56,6 +56,7 @@ import { AddServerLinkModal } from "./AddServerLinkModal";
 import { AppBackground } from "./AppBackground";
 import { AppLink } from "./AppLink";
 import { PageHeaderContext, ServerUpdateContext } from "./pageHeader";
+import { LanguagePicker, useLanguage } from "../i18n";
 
 // Compresses a sorted (or unsorted) list of layer numbers into run-length
 // ranges for the compact sidebar label, e.g. [225,226,227,228,229] -> "225-229",
@@ -80,13 +81,14 @@ function formatLayerRanges(layers: number[]): string {
 }
 
 export function BootScreen() {
+  const { t } = useLanguage();
   return (
     <div className="boot-screen">
       <div className="brand compact brand-elevated">
-        <span className="brand-mark"><img src="/logo.png" alt="OwpenGram" /></span>
+        <span className="brand-mark"><img src="/logo.png" alt="MAXGRAM" /></span>
         <span>
-          <strong>OwpenGram</strong>
-          <small>{"Admin Console"}</small>
+          <strong>MAXGRAM</strong>
+          <small>{t("adminConsole")}</small>
         </span>
       </div>
       <div className="loader-bar" />
@@ -115,6 +117,7 @@ export function Shell({
   onLogout: () => void;
   children: ReactNode;
 }) {
+  const { t } = useLanguage();
   // The verification queue is hidden for a session without verification.review:
   // the entry would only lead to a 403 (and the route itself is gated as well).
   const canReviewVerification = useCan(permissionVerificationReview);
@@ -192,7 +195,7 @@ export function Shell({
   // "Connect" is the short-cut version of Share: instead of showing a link to
   // copy elsewhere, it opens the owpg://addserver link (host+port only --
   // see the Go handler's doc comment for why nothing else ever goes in it)
-  // right here in this browser, so if an OwpenGram client is registered for
+  // right here in this browser, so if a MAXGRAM client is registered for
   // that scheme on this machine, it launches straight into "Add Server"
   // pre-filled for the server this very admin panel manages, fetching the
   // rest (name/description/key) straight from it.
@@ -211,7 +214,7 @@ export function Shell({
   // Server identity (name/icon) is admin-editable per Server Settings ->
   // Server identity, and takes over the sidebar branding when set -- the
   // operator's own server should look like their server, not like the
-  // "OwpenGram" reference build, once they've bothered to configure it.
+  // "MAXGRAM" reference build, once they've bothered to configure it.
   // Only fetched for sessions that can even see Server Settings; a session
   // without that permission just gets the default branding.
   const [identity, setIdentity] = useState<{ name: string; iconExt?: string } | null>(null);
@@ -222,15 +225,15 @@ export function Shell({
       .catch(() => undefined);
   }, [canManageServer]);
   const [brandIconFailed, setBrandIconFailed] = useState(false);
-  const brandName = identity?.name?.trim() || "OwpenGram";
+  const brandName = identity?.name?.trim() || "MAXGRAM";
   const brandIconSrc = identity?.iconExt && !brandIconFailed ? api.serverIconURL() : "/logo.png";
 
   // The browser tab (title + favicon) follows the same custom-identity
   // override as the sidebar brand above, so a re-labeled server actually
   // looks like itself in the tab strip too, not just inside the app.
   useEffect(() => {
-    document.title = `${brandName} Admin`;
-  }, [brandName]);
+    document.title = `${brandName} ${t("adminConsole")}`;
+  }, [brandName, t]);
   useEffect(() => {
     let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
     if (!link) {
@@ -304,20 +307,20 @@ export function Shell({
           <span className="brand-mark"><img src={brandIconSrc} alt={brandName} onError={() => setBrandIconFailed(true)} /></span>
           <span>
             <strong>{brandName}</strong>
-            <small>{"Admin Console"}</small>
+            <small>{t("adminConsole")}</small>
           </span>
         </AppLink>
-        <nav className="nav-list" aria-label={"Primary navigation"}>
-          <NavLink icon={<House />} href="/" route={route} navigate={navigate}>{"Overview"}</NavLink>
+        <nav className="nav-list" aria-label={t("primaryNavigation")}>
+          <NavLink icon={<House />} href="/" route={route} navigate={navigate}>{t("overview")}</NavLink>
 
           {(canReadAccounts || canReadChannels || canReadMessages || canReadBots || canReadBroadcasts) && (
-            <NavSection title={"Users and chats"} icon={<Persons />} route={route} collapsed={navCollapsed}
+            <NavSection title={t("usersAndChats")} icon={<Persons />} route={route} collapsed={navCollapsed}
               paths={["/accounts", "/channels", "/messages", "/bots", "/broadcasts"]}>
               {canReadAccounts && (
-                <NavLink icon={<Person />} href="/accounts" route={route} navigate={navigate}>{"Accounts"}</NavLink>
+                <NavLink icon={<Person />} href="/accounts" route={route} navigate={navigate}>{t("accounts")}</NavLink>
               )}
               {canReadChannels && (
-                <NavLink icon={<Comments />} href="/channels" route={route} navigate={navigate}>{"Groups and channels"}</NavLink>
+                <NavLink icon={<Comments />} href="/channels" route={route} navigate={navigate}>{t("groupsAndChannels")}</NavLink>
               )}
               {canReadMessages && (
                 <NavLink
@@ -327,77 +330,77 @@ export function Shell({
                   navigate={navigate}
                   activeWhen={(path) => path.startsWith("/messages")}
                 >
-                  {"Messages"}
+                  {t("messages")}
                 </NavLink>
               )}
               {canReadBots && (
-                <NavLink icon={<FaceRobot />} href="/bots" route={route} navigate={navigate}>{"Bots"}</NavLink>
+                <NavLink icon={<FaceRobot />} href="/bots" route={route} navigate={navigate}>{t("bots")}</NavLink>
               )}
               {canReadBroadcasts && (
-                <NavLink icon={<Megaphone />} href="/broadcasts" route={route} navigate={navigate}>{"Broadcasts"}</NavLink>
+                <NavLink icon={<Megaphone />} href="/broadcasts" route={route} navigate={navigate}>{t("broadcasts")}</NavLink>
               )}
             </NavSection>
           )}
 
           {(canReviewModeration || canReviewVerification || (canReviewBotVerification && !thirdPartyVerificationHidden)) && (
-            <NavSection title={"Moderation"} icon={<Shield />} route={route} collapsed={navCollapsed}
+            <NavSection title={t("moderation")} icon={<Shield />} route={route} collapsed={navCollapsed}
               paths={["/moderation", "/verification", "/bot-verification"]}>
               {canReviewModeration && (
-                <NavLink icon={<ShieldExclamation />} href="/moderation" route={route} navigate={navigate}>{"Reports"}</NavLink>
+                <NavLink icon={<ShieldExclamation />} href="/moderation" route={route} navigate={navigate}>{t("reports")}</NavLink>
               )}
               {canReviewVerification && (
-                <NavLink icon={<SealCheck />} href="/verification" route={route} navigate={navigate}>{"Verification"}</NavLink>
+                <NavLink icon={<SealCheck />} href="/verification" route={route} navigate={navigate}>{t("verification")}</NavLink>
               )}
               {canReviewBotVerification && !thirdPartyVerificationHidden && (
-                <NavLink icon={<Passport />} href="/bot-verification" route={route} navigate={navigate}>{"Third-party marks"}</NavLink>
+                <NavLink icon={<Passport />} href="/bot-verification" route={route} navigate={navigate}>{t("thirdPartyMarks")}</NavLink>
               )}
             </NavSection>
           )}
 
           {canReadContent && (
-            <NavSection title={"Content"} icon={<Picture />} route={route} collapsed={navCollapsed}
+            <NavSection title={t("content")} icon={<Picture />} route={route} collapsed={navCollapsed}
               paths={["/stickers", "/emoji", "/gif-catalog"]}>
-              <NavLink icon={<Sticker />} href="/stickers" route={route} navigate={navigate}>{"Stickers"}</NavLink>
-              <NavLink icon={<FaceSmile />} href="/emoji" route={route} navigate={navigate}>{"Emoji"}</NavLink>
-              <NavLink icon={<Filmstrip />} href="/gif-catalog" route={route} navigate={navigate}>{"GIFs"}</NavLink>
+              <NavLink icon={<Sticker />} href="/stickers" route={route} navigate={navigate}>{t("stickers")}</NavLink>
+              <NavLink icon={<FaceSmile />} href="/emoji" route={route} navigate={navigate}>{t("emoji")}</NavLink>
+              <NavLink icon={<Filmstrip />} href="/gif-catalog" route={route} navigate={navigate}>{t("gifs")}</NavLink>
             </NavSection>
           )}
 
           {(canManagePremium || canReadRatings || canReadStarGifts || canManageStarGifts || canReadUsernames) && (
-            <NavSection title={"Economy"} icon={<Gem />} route={route} collapsed={navCollapsed}
+            <NavSection title={t("economy")} icon={<Gem />} route={route} collapsed={navCollapsed}
               paths={["/premium", "/account-ratings", "/star-gift-catalog", "/give-gifts", "/collectible-usernames"]}>
               {canManagePremium && (
-                <NavLink icon={<Sparkles />} href="/premium" route={route} navigate={navigate}>{"Premium"}</NavLink>
+                <NavLink icon={<Sparkles />} href="/premium" route={route} navigate={navigate}>{t("premium")}</NavLink>
               )}
               {canReadRatings && (
-                <NavLink icon={<Medal />} href="/account-ratings" route={route} navigate={navigate}>{"Ratings"}</NavLink>
+                <NavLink icon={<Medal />} href="/account-ratings" route={route} navigate={navigate}>{t("ratings")}</NavLink>
               )}
               {canReadStarGifts && (
-                <NavLink icon={<Gift />} href="/star-gift-catalog" route={route} navigate={navigate}>{"Gift catalog"}</NavLink>
+                <NavLink icon={<Gift />} href="/star-gift-catalog" route={route} navigate={navigate}>{t("giftCatalog")}</NavLink>
               )}
               {canManageStarGifts && (
-                <NavLink icon={<Heart />} href="/give-gifts" route={route} navigate={navigate}>{"Give gifts"}</NavLink>
+                <NavLink icon={<Heart />} href="/give-gifts" route={route} navigate={navigate}>{t("giveGifts")}</NavLink>
               )}
               {canReadUsernames && (
-                <NavLink icon={<At />} href="/collectible-usernames" route={route} navigate={navigate}>{"Usernames"}</NavLink>
+                <NavLink icon={<At />} href="/collectible-usernames" route={route} navigate={navigate}>{t("usernames")}</NavLink>
               )}
             </NavSection>
           )}
 
           {(canReadStorage || canManageAdmins || canReadAuditLog || canManageServer) && (
-            <NavSection title={"Server"} icon={<Server />} route={route} collapsed={navCollapsed}
+            <NavSection title={t("server")} icon={<Server />} route={route} collapsed={navCollapsed}
               paths={["/storage", "/admin-users", "/audit-log", "/server-settings"]}>
               {canReadStorage && (
-                <NavLink icon={<Database />} href="/storage" route={route} navigate={navigate}>{"Storage"}</NavLink>
+                <NavLink icon={<Database />} href="/storage" route={route} navigate={navigate}>{t("storage")}</NavLink>
               )}
               {canManageAdmins && (
-                <NavLink icon={<PersonGear />} href="/admin-users" route={route} navigate={navigate}>{"Operators"}</NavLink>
+                <NavLink icon={<PersonGear />} href="/admin-users" route={route} navigate={navigate}>{t("operators")}</NavLink>
               )}
               {canReadAuditLog && (
-                <NavLink icon={<ListTimeline />} href="/audit-log" route={route} navigate={navigate}>{"Audit log"}</NavLink>
+                <NavLink icon={<ListTimeline />} href="/audit-log" route={route} navigate={navigate}>{t("auditLog")}</NavLink>
               )}
               {canManageServer && (
-                <NavLink icon={<Gear />} href="/server-settings" route={route} navigate={navigate}>{"Settings"}</NavLink>
+                <NavLink icon={<Gear />} href="/server-settings" route={route} navigate={navigate}>{t("settings")}</NavLink>
               )}
             </NavSection>
           )}
@@ -431,19 +434,19 @@ export function Shell({
             <button
               className="btn ghost sidebar-server-action"
               type="button"
-              title={"Connect this browser's client to this server"}
+              title={t("connect")}
               disabled={connecting}
               onClick={() => void connectThisServer()}
             >
-              <PlugConnection /> {"Connect"}
+              <PlugConnection /> {t("connect")}
             </button>
             <button
               className="btn ghost sidebar-server-action"
               type="button"
-              title={"Share server (get an add-server link)"}
+              title={t("share")}
               onClick={() => setAddServerLinkOpen(true)}
             >
-              <Link /> {"Share"}
+              <Link /> {t("share")}
             </button>
           </div>
         )}
@@ -470,8 +473,9 @@ export function Shell({
           </div>
           <div className="topbar-actions">
             <div className="topbar-page-actions" ref={setActionsSlot} />
+            <LanguagePicker />
             <span className="actor-pill" title={actor}><Person /> {actor}</span>
-            <button className="icon-btn" type="button" onClick={logout} aria-label={"Log out"} title={"Log out"}>
+            <button className="icon-btn" type="button" onClick={logout} aria-label={t("logOut")} title={t("logOut")}>
               <ArrowRightFromSquare />
             </button>
           </div>

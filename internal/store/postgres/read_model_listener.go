@@ -48,6 +48,10 @@ type UserProjectionFactReadModelCache interface {
 	FlushUserProjectionFactReadModel()
 }
 
+type collectiblePhoneFactReadModelInvalidator interface {
+	InvalidateCollectiblePhoneFact(userID int64)
+}
+
 type AccountSettingsReadModelCache interface {
 	InvalidateAccountSettingsReadModel(userID int64)
 	FlushAccountSettingsReadModel()
@@ -435,6 +439,7 @@ func (l *ReadModelChangeListener) handlePayload(payload string) {
 			// caches until unrelated LRU pressure removes them.
 			if l.caches.UserProjectionFacts != nil {
 				l.caches.UserProjectionFacts.InvalidateAccountFreezeFact(evt.PeerID)
+				invalidateCollectiblePhoneFact(l.caches.UserProjectionFacts, evt.PeerID)
 			}
 			if l.caches.PeerIdentities != nil {
 				l.caches.PeerIdentities.InvalidatePeerIdentityReadModel(domain.Peer{Type: domain.PeerTypeUser, ID: evt.PeerID})
@@ -472,6 +477,10 @@ func (l *ReadModelChangeListener) handlePayload(payload string) {
 			if l.caches.Stories != nil {
 				l.caches.Stories.InvalidateStoryReadModelPeer(domain.Peer{Type: domain.PeerTypeUser, ID: evt.PeerID})
 			}
+		}
+	case "user_collectible_phone":
+		if evt.PeerType == "user" && evt.PeerID != 0 {
+			invalidateCollectiblePhoneFact(l.caches.UserProjectionFacts, evt.PeerID)
 		}
 	case "peer_identity":
 		if evt.PeerID != 0 {
@@ -660,6 +669,15 @@ func (l *ReadModelChangeListener) handlePayload(payload string) {
 		if evt.OwnerUserID != 0 && evt.PeerType == "user" && evt.PeerID != 0 && l.caches.PrivateMediaCounts != nil {
 			l.caches.PrivateMediaCounts.InvalidatePrivateMediaCountReadModel(evt.OwnerUserID, evt.PeerID)
 		}
+	}
+}
+
+func invalidateCollectiblePhoneFact(cache UserProjectionFactReadModelCache, userID int64) {
+	if cache == nil || userID == 0 {
+		return
+	}
+	if invalidator, ok := cache.(collectiblePhoneFactReadModelInvalidator); ok {
+		invalidator.InvalidateCollectiblePhoneFact(userID)
 	}
 }
 

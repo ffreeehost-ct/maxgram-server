@@ -83,6 +83,11 @@ func (r *Router) NotifyUserChanged(ctx context.Context, u domain.User) error {
 		return nil
 	}
 	r.invalidateRPCProjectionForUser(u.ID)
+	if invalidator, ok := r.deps.UserProjectionFacts.(interface {
+		InvalidateCollectiblePhoneFact(userID int64)
+	}); ok {
+		invalidator.InvalidateCollectiblePhoneFact(u.ID)
+	}
 	r.pushPremiumStatusUpdate(ctx, u)
 	return nil
 }

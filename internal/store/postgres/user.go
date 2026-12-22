@@ -85,7 +85,7 @@ func (s *UserStore) ByPhone(ctx context.Context, phone string) (domain.User, boo
 
 // ByEmail looks up an email-signup account by its signup_email (see
 // domain.NewEmailSignupDisplayPhone). Ordinary phone accounts never match
-// since signup_email is '' for them and the index excludes empty values.
+// since signup_email is ” for them and the index excludes empty values.
 func (s *UserStore) ByEmail(ctx context.Context, email string) (domain.User, bool, error) {
 	email = strings.TrimSpace(email)
 	if email == "" {
