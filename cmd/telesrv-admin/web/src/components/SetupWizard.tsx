@@ -6,6 +6,7 @@ import { RestartOverlay, ServerIconModal, useAdminRestartWatcher } from "../page
 import { AppBackground } from "./AppBackground";
 import { Alert } from "./ui";
 import { StorageStep } from "./StorageStep";
+import { LanguagePicker, useLanguage } from "../i18n";
 
 // The first-run wizard: shown instead of the normal shell exactly once, when
 // GET /api/session answers setup_completed=false (see
@@ -27,19 +28,9 @@ import { StorageStep } from "./StorageStep";
 // you naming your own server" is friction with no audit value.
 const WIZARD_REASON = "Set from the first-run setup wizard";
 
-type StepId = "welcome" | "storage" | "identity" | "network" | "botapi" | "account" | "done";
+type StepId = "welcome" | "storage" | "identity" | "network" | "botApi" | "account" | "done";
 
-const STEP_ORDER: StepId[] = ["welcome", "storage", "identity", "network", "botapi", "account", "done"];
-const STEP_LABEL: Record<StepId, string> = {
-  welcome: "Welcome",
-  storage: "Storage",
-  identity: "Identity",
-  network: "Network",
-  botapi: "Bot API",
-  account: "Account",
-  done: "Done"
-};
-
+const STEP_ORDER: StepId[] = ["welcome", "storage", "identity", "network", "botApi", "account", "done"];
 // No prop for "leave the wizard early": this only ever shows on a genuinely
 // first-ever start, before there is a real deployment for a Skip to defer
 // anything about -- see the Welcome step. The only way out is Done's
@@ -47,6 +38,7 @@ const STEP_LABEL: Record<StepId, string> = {
 // answers; that reload is what dismisses this component (a fresh
 // /api/session comes back with setup_completed=true).
 export function SetupWizard({ storageConfigured }: { storageConfigured: boolean }) {
+  const { t } = useLanguage();
   // Saving the storage step restarts the panel and reloads the page, so the
   // wizard picks up at the step after it.
   const [step, setStep] = useState<StepId>(storageConfigured ? "identity" : "welcome");
@@ -59,11 +51,12 @@ export function SetupWizard({ storageConfigured }: { storageConfigured: boolean 
     <main className="login-page setup-wizard-page">
       <AppBackground />
       <section className="login-panel setup-wizard-panel">
+        <div className="login-language"><LanguagePicker /></div>
         <div className="login-head">
           <div className="brand brand-elevated">
             <span>
-              <strong>{"Let's set up your server"}</strong>
-              <small>{"First-run setup"}</small>
+              <strong>{t("setupServer")}</strong>
+              <small>{t("firstRunSetup")}</small>
             </span>
           </div>
         </div>
@@ -75,7 +68,7 @@ export function SetupWizard({ storageConfigured }: { storageConfigured: boolean 
             return (
               <div key={id} className={`command-step ${state}`}>
                 <span>{index < currentIndex ? <Check size={12} /> : index + 1}</span>
-                <strong>{STEP_LABEL[id]}</strong>
+                <strong>{t(id)}</strong>
               </div>
             );
           })}
@@ -84,8 +77,8 @@ export function SetupWizard({ storageConfigured }: { storageConfigured: boolean 
         {step === "welcome" && <WelcomeStep onNext={() => goTo("storage")} />}
         {step === "storage" && <StorageStep />}
         {step === "identity" && <IdentityStep onNext={() => goTo("network")} />}
-        {step === "network" && <NetworkStep onNext={() => goTo("botapi")} />}
-        {step === "botapi" && <BotApiStep onNext={() => goTo("account")} />}
+        {step === "network" && <NetworkStep onNext={() => goTo("botApi")} />}
+        {step === "botApi" && <BotApiStep onNext={() => goTo("account")} />}
         {step === "account" && <AccountStep onNext={() => goTo("done")} />}
         {step === "done" && <DoneStep />}
       </section>
@@ -98,16 +91,14 @@ function WizardActions({ children }: { children: ReactNode }) {
 }
 
 function WelcomeStep({ onNext }: { onNext: () => void }) {
+  const { t } = useLanguage();
   return (
     <div className="wizard-step-body">
-      <p className="wizard-welcome-greeting">{"Hi!"}</p>
-      <p>
-        {"Let's get your server set up -- where it keeps its data, a name, an address for clients, and an account of "}
-        {"your own. Takes about a minute, and everything here stays editable later."}
-      </p>
+      <p className="wizard-welcome-greeting">{t("hi")}</p>
+      <p>{t("setupGreeting")}</p>
       <WizardActions>
         <button className="btn primary icon-text" type="button" onClick={onNext}>
-          {"Get started"} <ArrowRight size={15} />
+          {t("getStarted")} <ArrowRight size={15} />
         </button>
       </WizardActions>
     </div>
@@ -115,6 +106,7 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
 }
 
 function IdentityStep({ onNext }: { onNext: () => void }) {
+  const { t } = useLanguage();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [iconExt, setIconExt] = useState<string | undefined>(undefined);
@@ -159,7 +151,7 @@ function IdentityStep({ onNext }: { onNext: () => void }) {
 
   return (
     <div className="wizard-step-body">
-      <p className="wizard-step-hint">{"Shown to clients when they add this server, and in the sidebar here."}</p>
+      <p className="wizard-step-hint">{t("identityHint")}</p>
       {error && <Alert>{error}</Alert>}
       <div className="wizard-identity-row">
         <div className="avatar-edit-slot">
@@ -170,19 +162,19 @@ function IdentityStep({ onNext }: { onNext: () => void }) {
               <ImagePlus size={22} />
             </div>
           )}
-          <button className="icon-btn avatar-edit-btn" type="button" aria-label={"Add server icon"} onClick={() => setIconModalOpen(true)}>
+          <button className="icon-btn avatar-edit-btn" type="button" aria-label={t("addServerIcon")} onClick={() => setIconModalOpen(true)}>
             <ImagePlus size={13} />
           </button>
         </div>
         <div className="server-identity-fields">
-          <label className="form-field"><span>{"Name"}</span><input value={name} maxLength={128} placeholder={"OwpenGram"} disabled={!loaded} onChange={(event) => setName(event.target.value)} /></label>
-          <label className="form-field"><span>{"Description"}</span><textarea rows={2} value={description} maxLength={512} disabled={!loaded} onChange={(event) => setDescription(event.target.value)} /></label>
+          <label className="form-field"><span>{t("name")}</span><input value={name} maxLength={128} placeholder={"MAXGRAM"} disabled={!loaded} onChange={(event) => setName(event.target.value)} /></label>
+          <label className="form-field"><span>{t("description")}</span><textarea rows={2} value={description} maxLength={512} disabled={!loaded} onChange={(event) => setDescription(event.target.value)} /></label>
         </div>
       </div>
       <WizardActions>
         <button className="btn primary icon-text" type="button" disabled={busy || !loaded} onClick={() => void submit()}>
           {busy ? <Loader2 className="spin" size={15} /> : <ArrowRight size={15} />}
-          {"Continue"}
+          {t("continue")}
         </button>
       </WizardActions>
       {iconModalOpen && (

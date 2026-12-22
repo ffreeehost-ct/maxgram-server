@@ -4,6 +4,7 @@ import { api, errorMessage } from "../api";
 import { RestartOverlay, useAdminRestartWatcher } from "../pages/ServerSettingsPage";
 import type { StorageSettings } from "../types";
 import { Alert } from "./ui";
+import { useLanguage } from "../i18n";
 
 const WIZARD_REASON = "Set from the first-run setup wizard";
 
@@ -30,6 +31,7 @@ const DEFAULT_STORAGE: StorageSettings = {
 // them, so this is also what brings the server up for the first time. The
 // panel restarts itself on save and the page reloads into the next step.
 export function StorageStep() {
+  const { t } = useLanguage();
   const [form, setForm] = useState<StorageSettings>(DEFAULT_STORAGE);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -93,28 +95,28 @@ export function StorageStep() {
 
   return (
     <div className="wizard-step-body">
-      <p className="wizard-step-hint">{"Choose where the server keeps its data. It is checked before anything is saved."}</p>
+      <p className="wizard-step-hint">{t("chooseStorage")}</p>
       {error && <Alert>{error}</Alert>}
 
-      <strong>{"Database"}</strong>
+      <strong>{t("database")}</strong>
       <label className="checkline">
         <input type="radio" name="pgmode" checked={!external} disabled={!loaded} onChange={() => set("postgres_mode", "embedded")} />
-        {" Built-in PostgreSQL (recommended) -- nothing to install, it runs with the server"}
+        {` ${t("builtInPostgres")}`}
       </label>
       {!external && (
         <label className="form-field env-field">
-          <span>{"Data folder"}</span>
+          <span>{t("dataFolder")}</span>
           <input value={form.embedded_dir} spellCheck={false} onChange={(event) => set("embedded_dir", event.target.value)} />
         </label>
       )}
       <label className="checkline">
         <input type="radio" name="pgmode" checked={external} disabled={!loaded} onChange={() => set("postgres_mode", "external")} />
-        {" My own PostgreSQL"}
+        {` ${t("ownPostgres")}`}
       </label>
       {external && (
         <label className="form-field env-field">
-          <span>{"Connection string"}</span>
-          <span className="env-field-desc">{"The database must already exist. It can be empty or already belong to this server."}</span>
+          <span>{t("connectionString")}</span>
+          <span className="env-field-desc">{t("postgresMustExist")}</span>
           <input
             value={form.postgres_dsn}
             spellCheck={false}
@@ -125,42 +127,42 @@ export function StorageStep() {
         </label>
       )}
 
-      <strong>{"Media (photos, files, stickers)"}</strong>
+      <strong>{t("mediaStorage")}</strong>
       <label className="checkline">
         <input type="radio" name="blob" checked={!s3} disabled={!loaded} onChange={() => set("blob_backend", "localfs")} />
-        {" Local disk"}
+        {` ${t("localDisk")}`}
       </label>
       {!s3 && (
         <label className="form-field env-field">
-          <span>{"Folder"}</span>
+          <span>{t("folder")}</span>
           <input value={form.blob_dir} spellCheck={false} onChange={(event) => set("blob_dir", event.target.value)} />
         </label>
       )}
       <label className="checkline">
         <input type="radio" name="blob" checked={s3} disabled={!loaded} onChange={() => set("blob_backend", "s3")} />
-        {" S3-compatible storage (AWS S3, MinIO, ...)"}
+        {` ${t("s3Storage")}`}
       </label>
       {s3 && (
         <>
           <label className="form-field env-field">
-            <span>{"Endpoint"}</span>
-            <span className="env-field-desc">{"Host or host:port, without http://. For example s3.amazonaws.com or 127.0.0.1:9000."}</span>
+            <span>{t("endpoint")}</span>
+            <span className="env-field-desc">{t("endpointHint")}</span>
             <input value={form.s3_endpoint} spellCheck={false} autoCapitalize="none" onChange={(event) => set("s3_endpoint", event.target.value)} />
           </label>
           <label className="form-field env-field">
-            <span>{"Bucket"}</span>
+            <span>{t("bucket")}</span>
             <input value={form.s3_bucket} spellCheck={false} autoCapitalize="none" onChange={(event) => set("s3_bucket", event.target.value)} />
           </label>
           <label className="form-field env-field">
-            <span>{"Region"}</span>
+            <span>{t("region")}</span>
             <input value={form.s3_region} spellCheck={false} autoCapitalize="none" onChange={(event) => set("s3_region", event.target.value)} />
           </label>
           <label className="form-field env-field">
-            <span>{"Access key"}</span>
+            <span>{t("accessKey")}</span>
             <input value={form.s3_access_key_id} spellCheck={false} autoCapitalize="none" onChange={(event) => set("s3_access_key_id", event.target.value)} />
           </label>
           <label className="form-field env-field">
-            <span>{"Secret key"}</span>
+            <span>{t("secretKey")}</span>
             <input
               type="password"
               autoComplete="new-password"
@@ -171,15 +173,15 @@ export function StorageStep() {
           </label>
           <label className="checkline">
             <input type="checkbox" checked={form.s3_use_ssl} onChange={(event) => set("s3_use_ssl", event.target.checked)} />
-            {" Use HTTPS"}
+            {` ${t("useHttps")}`}
           </label>
           <label className="checkline">
             <input type="checkbox" checked={form.s3_path_style} onChange={(event) => set("s3_path_style", event.target.checked)} />
-            {" Path-style URLs (needed by MinIO, not by AWS S3)"}
+            {` ${t("pathStyle")}`}
           </label>
           <label className="checkline">
             <input type="checkbox" checked={form.s3_create_bucket} onChange={(event) => set("s3_create_bucket", event.target.checked)} />
-            {" Create the bucket if it does not exist"}
+            {` ${t("createBucket")}`}
           </label>
         </>
       )}
@@ -187,7 +189,7 @@ export function StorageStep() {
       <div className="wizard-actions">
         <button className="btn primary icon-text" type="button" disabled={busy || !loaded} onClick={() => void submit()}>
           {busy ? <Loader2 className="spin" size={15} /> : <ArrowRight size={15} />}
-          {"Save and start the server"}
+          {t("saveAndStart")}
         </button>
       </div>
       {restartWatcher.waiting && (
