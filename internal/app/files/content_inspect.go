@@ -919,7 +919,7 @@ func jpegEnd(r io.ByteReader) (int64, bool) {
 }
 
 func inspectJPEG(src contentSource, head []byte, depth int) inspection {
-	if in := inspectImageConfig(head, jpeg.DecodeConfig); in.Kind != inspectOK {
+	if in := inspectJPEGConfig(src, head); in.Kind != inspectOK {
 		return in
 	}
 	if src.Size() > maxFullScanBytes {
@@ -932,6 +932,18 @@ func inspectJPEG(src contentSource, head []byte, depth int) inspection {
 		return inspection{}
 	}
 	return analyzeTrailer(src, end, depth)
+}
+
+func inspectJPEGConfig(src contentSource, head []byte) inspection {
+	if _, err := jpeg.DecodeConfig(bytes.NewReader(head)); err != nil {
+		if isFormatError(err) {
+			return invalid("image header: " + err.Error())
+		}
+		if src.Size() >= minOpaqueBytes && samplesLookRandom(src, 3) {
+			return invalid("jpeg header with random body")
+		}
+	}
+	return inspection{}
 }
 
 func inspectPNG(src contentSource, head []byte, depth int) inspection {
