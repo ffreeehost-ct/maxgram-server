@@ -170,6 +170,11 @@ func (r *Router) invalidateDeletedUserProjectionFacts(userID int64) {
 		return
 	}
 	r.deps.UserProjectionFacts.InvalidateAccountFreezeFact(userID)
+	if invalidator, ok := r.deps.UserProjectionFacts.(interface {
+		InvalidateCollectiblePhoneFact(userID int64)
+	}); ok {
+		invalidator.InvalidateCollectiblePhoneFact(userID)
+	}
 }
 
 func accountDeletionErr(err error) error {

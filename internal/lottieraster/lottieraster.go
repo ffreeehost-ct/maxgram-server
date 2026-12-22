@@ -86,16 +86,16 @@ type animation struct {
 }
 
 type layer struct {
-	Ty     int             `json:"ty"`
-	Ind    *int            `json:"ind"`
-	Parent *int            `json:"parent"`
-	IP     float64         `json:"ip"`
-	OP     float64         `json:"op"`
-	ST     float64         `json:"st"`
-	SR     float64         `json:"sr"`
-	Hidden bool            `json:"hd"`
-	KS     transform       `json:"ks"`
-	Shapes []shape         `json:"shapes"`
+	Ty     int       `json:"ty"`
+	Ind    *int      `json:"ind"`
+	Parent *int      `json:"parent"`
+	IP     float64   `json:"ip"`
+	OP     float64   `json:"op"`
+	ST     float64   `json:"st"`
+	SR     float64   `json:"sr"`
+	Hidden bool      `json:"hd"`
+	KS     transform `json:"ks"`
+	Shapes []shape   `json:"shapes"`
 }
 
 type transform struct {
@@ -110,28 +110,28 @@ type transform struct {
 }
 
 type shape struct {
-	Ty     string    `json:"ty"`
-	Hidden bool      `json:"hd"`
-	Items  []shape   `json:"it"`
-	D      int       `json:"d"`
-	P      prop      `json:"p"`
-	S      prop      `json:"s"`
-	E      prop      `json:"e"`
-	R      prop      `json:"r"`
-	KS     prop      `json:"ks"`
-	C      prop      `json:"c"`
-	O      prop      `json:"o"`
-	W      prop      `json:"w"`
-	T      int       `json:"t"`
-	G      gradient  `json:"g"`
-	Rule   int       `json:"-"`
-	SY     int       `json:"sy"`
-	PT     prop      `json:"pt"`
-	IR     prop      `json:"ir"`
-	OR     prop      `json:"or"`
-	A      prop      `json:"a"`
-	SK     prop      `json:"sk"`
-	SA     prop      `json:"sa"`
+	Ty     string   `json:"ty"`
+	Hidden bool     `json:"hd"`
+	Items  []shape  `json:"it"`
+	D      int      `json:"d"`
+	P      prop     `json:"p"`
+	S      prop     `json:"s"`
+	E      prop     `json:"e"`
+	R      prop     `json:"r"`
+	KS     prop     `json:"ks"`
+	C      prop     `json:"c"`
+	O      prop     `json:"o"`
+	W      prop     `json:"w"`
+	T      int      `json:"t"`
+	G      gradient `json:"g"`
+	Rule   int      `json:"-"`
+	SY     int      `json:"sy"`
+	PT     prop     `json:"pt"`
+	IR     prop     `json:"ir"`
+	OR     prop     `json:"or"`
+	A      prop     `json:"a"`
+	SK     prop     `json:"sk"`
+	SA     prop     `json:"sa"`
 }
 
 type gradient struct {

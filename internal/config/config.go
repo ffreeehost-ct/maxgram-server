@@ -515,8 +515,7 @@ type Config struct {
 	// DialogDraftCache* 控制按 dialog_light 版本校验的 cloud-draft 正/负缓存。
 	DialogDraftCacheMaxEntries int
 	DialogDraftCacheMaxBytes   int64
-	// UserProjectionFactCacheMaxEntries 是 freeze 与 collectible-phone
-	// viewer-independent durable fact 两个 LRU 各自的条目上限。
+	// UserProjectionFactCacheMaxEntries bounds durable user-projection fact caches.
 	UserProjectionFactCacheMaxEntries int
 	// StoryActivePeerCacheMaxEntries 控制共享 active-story candidate；hidden
 	// preference 按 viewer 稀疏集合缓存，并同时受条目与估算字节上限约束。
@@ -1147,11 +1146,11 @@ func Load() (Config, error) {
 		BlobBackendKind:                   strings.ToLower(strings.TrimSpace(envOr("TELESRV_BLOB_BACKEND", ""))),
 		BlobDir:                           envOr("TELESRV_BLOB_DIR", "data/blobs"),
 		BlobStagingDir:                    envOr("TELESRV_BLOB_STAGING_DIR", "data/blob-staging"),
-		S3Endpoint:                        envOr("TELESRV_S3_ENDPOINT", "127.0.0.1:9000"), // 同理避开 localhost→IPv6 回退延迟
+		S3Endpoint:                        envOr("TELESRV_S3_ENDPOINT", ""),
 		S3Region:                          envOr("TELESRV_S3_REGION", "us-east-1"),
-		S3Bucket:                          envOr("TELESRV_S3_BUCKET", "owpengram-media"),
-		S3AccessKeyID:                     envOr("TELESRV_S3_ACCESS_KEY_ID", "owpengram"),
-		S3SecretAccessKey:                 envOr("TELESRV_S3_SECRET_ACCESS_KEY", "owpengram123"),
+		S3Bucket:                          envOr("TELESRV_S3_BUCKET", ""),
+		S3AccessKeyID:                     envOr("TELESRV_S3_ACCESS_KEY_ID", ""),
+		S3SecretAccessKey:                 envOr("TELESRV_S3_SECRET_ACCESS_KEY", ""),
 		S3UseSSL:                          envBoolOr("TELESRV_S3_USE_SSL", false),
 		S3PathStyle:                       envBoolOr("TELESRV_S3_PATH_STYLE", true),
 		S3CreateBucket:                    envBoolOr("TELESRV_S3_CREATE_BUCKET", false),

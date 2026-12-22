@@ -3,16 +3,16 @@ package lottieraster_test
 import (
 	"archive/zip"
 	"bytes"
-	"io"
 	"image/png"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 	"testing"
 
-	"telesrv/internal/lottieraster"
 	"telesrv/internal/app/giftpack/giftpacktest"
+	"telesrv/internal/lottieraster"
 )
 
 // Every animation of the test gift pack must come out as a visible

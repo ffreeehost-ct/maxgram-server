@@ -232,7 +232,6 @@ func (s *ChannelStore) channelMessageDeleteDateLocked(channelID int64, messageID
 	return 0
 }
 
-
 func (s *ChannelStore) appendSuggestedPostServiceLocked(mono, parent domain.Channel, actor int64, saved domain.Peer, replyID, date int, action domain.ChannelMessageAction) (domain.ChannelMessage, domain.ChannelUpdateEvent) {
 	pts := s.nextChannelPtsLocked(mono.ID)
 	from := domain.Peer{Type: domain.PeerTypeUser, ID: actor}

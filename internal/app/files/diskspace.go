@@ -26,7 +26,7 @@ type SpaceGuard interface {
 // is disabled by configuration.
 type NoopSpaceGuard struct{}
 
-func (NoopSpaceGuard) Allow(int64) (bool, error)  { return true, nil }
+func (NoopSpaceGuard) Allow(int64) (bool, error)   { return true, nil }
 func (NoopSpaceGuard) Usage() (int64, int64, bool) { return 0, 0, false }
 
 // requireSpace maps a SpaceGuard rejection to domain.ErrStorageFull. A nil
